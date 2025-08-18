@@ -144,13 +144,6 @@ Visit:
 3. Click "Auto-Assign" to assign available lockers
 4. Toggle locker status by clicking locker buttons
 
-## 🎨 Design Philosophy
-
-- **Clean & Minimal**: Focus on functionality over flashy features
-- **User-Friendly**: Intuitive interfaces for both customers and admins
-- **Real-time**: Automatic updates and live status changes
-- **Professional**: Modern, business-ready appearance
-- **Responsive**: Works seamlessly on all devices
 
 ## 📝 Project Structure
 
@@ -183,5 +176,3 @@ This project can be deployed to:
 Make sure to add your environment variables to your hosting platform!
 
 ---
-
-Built with ❤️ using modern web technologies
