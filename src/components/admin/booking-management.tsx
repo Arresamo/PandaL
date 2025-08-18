@@ -1,10 +1,19 @@
 /**
  * BookingManagement Component
  * 
- * Shows active bookings for the selected location and allows admin to:
- * - Assign lockers to confirmed bookings
- * - See which bookings need attention
- * - Manage booking status
+ * Manages customer bookings from the admin side.
+ * Shows pending bookings and allows auto-assignment to available lockers.
+ * 
+ * Features:
+ * - Today's check-ins (bookings starting today)
+ * - Pending bookings that need locker assignment
+ * - Auto-assign functionality to match booking size with available lockers
+ * - Real-time updates when assignments are made
+ * 
+ * Technologies:
+ * - date-fns for date comparisons and formatting
+ * - Supabase queries with location joins
+ * - Auto-refresh functionality
  */
 
 "use client"
@@ -16,9 +25,9 @@ import { Button } from "@/components/ui/button"
 import { supabase, type Booking, type Locker } from "@/lib/supabase"
 
 interface BookingManagementProps {
-  locationId: string
-  lockers: Locker[]
-  onLockerAssign: (lockerId: string, booking: Booking) => void
+  locationId: string                                         // Which location to show bookings for
+  lockers: Locker[]                                         // Available lockers at this location
+  onLockerAssign: (lockerId: string, booking: Booking) => void // Callback when auto-assign is clicked
 }
 
 export function BookingManagement({ locationId, lockers, onLockerAssign }: BookingManagementProps) {

@@ -1,10 +1,22 @@
-// Supabase Database Connection
-// This file sets up our connection to the Supabase PostgreSQL database
+/**
+ * Supabase Database Configuration
+ * 
+ * This file sets up our connection to the Supabase PostgreSQL database
+ * and defines TypeScript interfaces for type safety.
+ * 
+ * What is Supabase?
+ * - Open-source alternative to Firebase
+ * - Provides PostgreSQL database with auto-generated APIs
+ * - Real-time subscriptions and authentication ready
+ * 
+ * Environment Variables Required:
+ * - NEXT_PUBLIC_SUPABASE_URL: Your project URL
+ * - NEXT_PUBLIC_SUPABASE_ANON_KEY: Public API key
+ */
 
 import { createClient } from '@supabase/supabase-js'
 
 // Get credentials from environment variables (.env.local file)
-// These are your Supabase project URL and public API key
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 

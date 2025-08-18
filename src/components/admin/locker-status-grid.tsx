@@ -1,8 +1,16 @@
 /**
  * LockerStatusGrid Component
  * 
- * Displays lockers in a grid format similar to the provided design.
- * Shows numbered lockers with color-coded status in a compact grid.
+ * Displays lockers in a structured grid organized by size.
+ * Each locker is clickable to toggle between available/occupied status.
+ * 
+ * Features:
+ * - Organized by locker size (Small, Medium, Large)
+ * - Color-coded status (green=available, blue=occupied)
+ * - Click to toggle status
+ * - Shows user email for occupied lockers
+ * - Responsive grid layout
+ * - Hover effects for better UX
  */
 
 "use client"
@@ -11,8 +19,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { type Locker } from "@/lib/supabase"
 
 interface LockerStatusGridProps {
-  lockers: Locker[]
-  onLockerClick?: (locker: Locker) => void
+  lockers: Locker[]                           // List of lockers to display
+  onLockerClick?: (locker: Locker) => void   // Callback when locker is clicked
 }
 
 // Individual Locker Button Component

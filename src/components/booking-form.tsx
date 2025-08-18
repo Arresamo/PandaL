@@ -1,4 +1,24 @@
-"use client"
+/**
+ * BookingForm Component
+ * 
+ * This component allows customers to create new locker bookings.
+ * It includes form validation and saves data to Supabase database.
+ * 
+ * Features:
+ * - Date range picker (start and end dates)
+ * - Location selector (loaded from database)
+ * - Size selector (small, medium, large)
+ * - Form validation before submission
+ * - Real-time database saving
+ * 
+ * Technologies Used:
+ * - React hooks (useState, useEffect)
+ * - shadcn/ui components (Calendar, Select, Card, Button)
+ * - date-fns for date formatting
+ * - Supabase for database operations
+ */
+
+"use client" // Client component for interactive form
 
 import { useState, useEffect } from "react"
 import { format } from "date-fns"
@@ -22,6 +42,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { supabase, type Location } from "@/lib/supabase"
 
+// Available locker sizes
 const sizes = [
   { value: "small", label: "Small" },
   { value: "medium", label: "Medium" },
@@ -29,7 +50,7 @@ const sizes = [
 ]
 
 interface BookingFormProps {
-  onBookingCreated?: () => void
+  onBookingCreated?: () => void // Callback when booking is successfully created
 }
 
 export function BookingForm({ onBookingCreated }: BookingFormProps) {

@@ -1,4 +1,21 @@
-"use client"
+/**
+ * BookingsList Component
+ * 
+ * Displays a list of all customer bookings from the database.
+ * Includes real-time refresh capabilities and auto-polling.
+ * 
+ * Features:
+ * - Loads bookings from Supabase with location details
+ * - Real-time refresh when new bookings are created
+ * - Auto-refresh every 10 seconds to catch admin changes
+ * - Status indicators with color coding
+ * - Responsive card layout
+ * 
+ * Props:
+ * - refreshTrigger: Number that triggers refresh when changed
+ */
+
+"use client" // Client component for real-time updates
 
 import { useState, useEffect } from "react"
 import { format } from "date-fns"
@@ -7,7 +24,7 @@ import { Button } from "@/components/ui/button"
 import { supabase, type Booking } from "@/lib/supabase"
 
 interface BookingsListProps {
-  refreshTrigger?: number
+  refreshTrigger?: number // When this changes, the list refreshes
 }
 
 export function BookingsList({ refreshTrigger }: BookingsListProps) {

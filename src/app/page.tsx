@@ -1,10 +1,23 @@
-"use client"
+/**
+ * Main Customer Page - Home Route
+ * 
+ * This is the main page customers see when they visit the website.
+ * It combines two main components:
+ * 1. BookingForm - For creating new bookings
+ * 2. BookingsList - For viewing existing bookings
+ * 
+ * The page handles real-time updates between these components using
+ * a refresh trigger system.
+ */
 
-import { useState, useRef } from "react"
-import { BookingForm } from "@/components/booking-form";
-import { BookingsList } from "@/components/bookings-list";
+"use client" // This makes it a Client Component (can use useState, onClick, etc.)
+
+import { useState } from "react"
+import { BookingForm } from "@/components/booking-form"
+import { BookingsList } from "@/components/bookings-list"
 
 export default function Home() {
+  // State to trigger refresh of bookings list when new booking is created
   const [refreshTrigger, setRefreshTrigger] = useState(0)
   
   // Function to trigger refresh of bookings list

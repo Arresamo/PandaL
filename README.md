@@ -1,6 +1,7 @@
-# 🔐 Panda Locker Management System
+# 🐼 Panda Locker Management System
 
-A modern, full-stack locker management system built with Next.js, TypeScript, and Supabase.
+A clean, minimal locker management system built with modern web technologies.
+**Customer bookings + Admin dashboard in one complete application.**
 
 ## ✨ Features
 
